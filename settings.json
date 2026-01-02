@@ -1,0 +1,301 @@
+{
+  // ========== Cursor-Specific Settings ==========
+  "window.commandCenter": true,
+  "redhat.telemetry.enabled": false,
+
+  // ========== VSCodeVim Configuration ==========
+  
+  // ------------ General Vim Settings ------------
+  "vim.useSystemClipboard": true,
+  "vim.ignorecase": true,
+  "vim.smartcase": true,
+  "vim.scrolloff": 3,
+  "vim.incsearch": true,
+  "vim.hlsearch": true,
+  "vim.showmodename": true,
+  
+  // Leader key
+  "vim.leader": "<space>",
+  
+  // Use Ctrl keys for vim commands (set to false if you want native VS Code Ctrl shortcuts)
+  "vim.useCtrlKeys": true,
+  
+  // Better handling for some commands
+  "vim.handleKeys": {
+    "<C-o>": true,
+    "<C-i>": true,
+    "<C-l>": true
+  },
+  
+  // Highlighted yank
+  "vim.highlightedyank.enable": true,
+  "vim.highlightedyank.duration": 200,
+  
+  // ------------ Plugins (VSCodeVim emulated plugins) ------------
+  "vim.easymotion": false,
+  "vim.surround": true,
+  "vim.commentary": true,
+  "vim.replaceWithRegister": false,
+  
+  // Note: Quickscope is not natively supported by VSCodeVim
+  // If you want quickscope functionality, you'll need a separate VS Code extension
+  // or use a different vim extension that supports it
+  
+  // Argument text object (equivalent to argtextobj.vim)
+  // Provides 'ia' (inner argument) and 'aa' (an argument) text objects
+  "vim.argumentObjectOpeningDelimiters": ["(", "["],
+  "vim.argumentObjectClosingDelimiters": [")", "]"],
+  "vim.argumentObjectSeparators": [","],
+  
+  // ------------ Insert Mode Mappings ------------
+  "vim.insertModeKeyBindings": [
+    {
+      "before": ["<C-l>"],
+      "after": ["<Esc>"]
+    }
+  ],
+  
+  // ------------ Command Mode Mappings ------------
+  "vim.commandLineModeKeyBindings": [
+    {
+      "before": ["<C-l>"],
+      "after": ["<Esc>"]
+    }
+  ],
+  
+  // ------------ Normal Mode Mappings ------------
+  "vim.normalModeKeyBindings": [
+    // Navigation (IDE)
+    {
+      "before": ["g", "d"],
+      "commands": ["editor.action.revealDefinition"]
+    },
+    {
+      "before": ["g", "D"],
+      "commands": ["editor.action.goToImplementation"]
+    },
+    {
+      "before": ["<leader>", "a"],
+      "commands": ["workbench.action.showCommands"]
+    },
+    {
+      "before": ["<leader>", "p"],
+      "commands": ["workbench.action.quickOpen"]
+    },
+    {
+      "before": ["<leader>", "s"],
+      "commands": ["workbench.action.showAllSymbols"]
+    },
+    {
+      "before": ["<leader>", "e", "r"],
+      "commands": ["workbench.action.showAllEditors"]
+    },
+    {
+      "before": ["<leader>", "e", "t"],
+      "commands": ["workbench.view.explorer"]
+    },
+    {
+      "before": ["<leader>", "u"],
+      "commands": ["references-view.findReferences"]
+    },
+    {
+      "before": ["<leader>", "U"],
+      "commands": ["references-view.findReferences"]
+    },
+    
+    // Search
+    {
+      "before": ["<leader>", "f"],
+      "commands": ["workbench.action.findInFiles"]
+    },
+    {
+      "before": ["<leader>", "/"],
+      "commands": [":nohl"]
+    },
+    {
+      "before": ["<Esc>", "<Esc>"],
+      "commands": [":nohl"]
+    },
+    
+    // Run / Debug
+    {
+      "before": ["<leader>", "R"],
+      "commands": ["workbench.action.debug.run"]
+    },
+    {
+      "before": ["<leader>", "R", "C"],
+      "commands": ["workbench.action.debug.run"]
+    },
+    {
+      "before": ["<leader>", "D"],
+      "commands": ["workbench.action.debug.start"]
+    },
+    {
+      "before": ["<leader>", "D", "C"],
+      "commands": ["workbench.action.debug.start"]
+    },
+    {
+      "before": ["<leader>", "d", "b"],
+      "commands": ["editor.debug.action.toggleBreakpoint"]
+    },
+    {
+      "before": ["<leader>", "d", "v"],
+      "commands": ["workbench.debug.action.focusBreakpointsView"]
+    },
+    {
+      "before": ["<leader>", "d", "o"],
+      "commands": ["workbench.action.debug.stepOver"]
+    },
+    {
+      "before": ["<leader>", "d", "i"],
+      "commands": ["workbench.action.debug.stepInto"]
+    },
+    {
+      "before": ["<leader>", "d", "x"],
+      "commands": ["workbench.action.debug.stepOut"]
+    },
+    {
+      "before": ["<leader>", "d", "r"],
+      "commands": ["workbench.action.debug.continue"]
+    },
+    
+    // Go to error/warning
+    {
+      "before": ["]", "q"],
+      "commands": ["editor.action.marker.nextInFiles"]
+    },
+    {
+      "before": ["[", "q"],
+      "commands": ["editor.action.marker.prevInFiles"]
+    },
+    {
+      "before": ["]", "w"],
+      "commands": ["editor.action.marker.nextInFiles"]
+    },
+    {
+      "before": ["[", "w"],
+      "commands": ["editor.action.marker.prevInFiles"]
+    },
+    {
+      "before": ["<leader>", "d", "e"],
+      "commands": ["editor.action.showHover"]
+    },
+    
+    // Refactoring
+    {
+      "before": ["<leader>", "r"],
+      "commands": ["editor.action.rename"]
+    },
+    {
+      "before": ["<leader>", "m"],
+      "commands": ["editor.action.refactor"]
+    },
+    {
+      "before": ["<leader>", "v"],
+      "commands": ["editor.action.refactor"]
+    },
+    {
+      "before": ["<leader>", "o", "i"],
+      "commands": ["editor.action.organizeImports"]
+    },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"]
+    },
+    {
+      "before": ["<leader>", "c", "s"],
+      "commands": ["editor.action.insertLineAfter"]
+    },
+    {
+      "before": ["<leader>", "="],
+      "commands": ["editor.action.formatDocument"]
+    },
+    {
+      "before": ["K"],
+      "commands": ["editor.action.showHover"]
+    },
+    {
+      "before": ["<leader>", "k"],
+      "commands": ["editor.action.triggerParameterHints"]
+    },
+    
+    // Zen mode and UI
+    {
+      "before": ["<leader>", "z", "z"],
+      "commands": ["workbench.action.toggleZenMode"]
+    },
+    {
+      "before": ["<leader>", "z", "h"],
+      "commands": ["workbench.action.toggleSidebarVisibility"]
+    },
+    {
+      "before": ["<leader>", "e", "f"],
+      "commands": ["workbench.action.gotoSymbol"]
+    },
+    {
+      "before": ["<leader>", "e", "h"],
+      "commands": ["references-view.showCallHierarchy"]
+    },
+    {
+      "before": ["<leader>", "G"],
+      "commands": ["editor.action.sourceAction"]
+    },
+    {
+      "before": ["<leader>", "<leader>"],
+      "commands": ["editor.action.insertLineAfter"]
+    },
+    
+    // Tools / UI
+    {
+      "before": ["<leader>", "t", "t"],
+      "commands": ["workbench.action.terminal.toggleTerminal"]
+    },
+    {
+      "before": ["<leader>", "x"],
+      "commands": ["workbench.actions.view.problems"]
+    },
+    {
+      "before": ["<leader>", "q"],
+      "commands": ["workbench.action.closeActiveEditor"]
+    },
+    {
+      "before": ["<leader>", "c", "o"],
+      "commands": ["workbench.action.closeOtherEditors"]
+    }
+  ],
+  
+  // ------------ Visual Mode Mappings ------------
+  "vim.visualModeKeyBindings": [
+    {
+      "before": ["<leader>", "m"],
+      "commands": ["editor.action.refactor"]
+    },
+    {
+      "before": ["<leader>", "v"],
+      "commands": ["editor.action.refactor"]
+    },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"]
+    },
+    {
+      "before": ["<leader>", "="],
+      "commands": ["editor.action.formatSelection"]
+    }
+  ],
+  
+  // ------------ Additional VS Code Settings for Better Vim Experience ------------
+  "editor.lineNumbers": "relative",
+  "editor.cursorSurroundingLines": 3,
+  "workbench.list.automaticKeyboardNavigation": false,
+  
+  // Optional: Disable Ctrl+C, Ctrl+V, etc. for more Vim-like experience
+  // Uncomment if you want pure Vim behavior
+  // "vim.handleKeys": {
+  //   "<C-c>": true,
+  //   "<C-v>": true,
+  //   "<C-x>": true,
+  //   "<C-a>": true
+  // }
+}
+

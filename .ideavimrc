@@ -1,0 +1,169 @@
+" ------------ General ------------
+set clipboard=unnamedplus,ideaput
+set ignorecase
+set smartcase
+set scrolloff=3
+
+" Better search
+set incsearch              " Incremental search
+set hlsearch               " Highlight search results
+
+" Line numbers
+set number                 " Show line numbers
+set relativenumber         " Relative line numbers for easier navigation
+
+" Better editing
+set showmode               " Show current mode
+set ideajoin               " Use IDE's smart join
+set idearefactormode=keep  " Keep mode after refactoring
+"set selectmode=ideaselection
+
+" Plugins
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+Plug 'vim-scripts/argtextobj.vim'
+" Plug 'unblevable/quick-scope' " Plugin in Intellij
+
+set quickscope " (Idea plugin)
+set dial " (Idea plugin)
+
+" Leader key
+let mapleader=" "
+
+" Map Ctrl-L to ESC
+inoremap <C-l> <Esc>
+cnoremap <C-l> <Esc>
+
+" ------------ Navigation (IDE) ------------
+
+" Go to definition / declaration
+nnoremap gd :action GotoDeclaration<CR>
+
+" Go to implementation
+nnoremap gD :action GotoImplementation<CR>
+
+" Search everywhere / actions
+nnoremap <leader>a :action SearchEverywhere<CR>
+
+" Go to file
+nnoremap <leader>p :action GotoFile<CR>
+
+" Go to symbol (project-wide)
+nnoremap <leader>s :action GotoSymbol<CR>
+
+" Recent files (explore recent)
+nnoremap <leader>er :action RecentFiles<CR>
+
+" Project tool window (explore tree)
+nnoremap <leader>et :action ActivateProjectToolWindow<CR>
+
+" Find usage
+nnoremap <leader>u :action ShowUsages<CR>
+nnoremap <leader>U :action FindUsages<CR>
+
+nnoremap <C-o> :action Back<CR>
+nnoremap <C-i> :action Forward<CR>
+
+" ------------ Search ------------
+
+" Find in path (project search)
+nnoremap <leader>f :action FindInPath<CR>
+
+" Clear search highlighting
+nnoremap <leader>/ :noh<CR>
+
+" Also clear highlight with double Esc (common Vim pattern)
+nnoremap <Esc><Esc> :noh<CR><Esc>
+
+" ------------ Run / Debug ------------
+
+" Run last configuration
+nnoremap <leader>R :action Run<CR>
+nnoremap <leader>RC :action RunClass<CR>
+
+" Debug last configuration
+nnoremap <leader>D :action Debug<CR>
+nnoremap <leader>DC :action DebugClass<CR>
+
+" Toggle breakpoint
+nnoremap <leader>db :action ToggleLineBreakpoint<CR>
+nnoremap <leader>dv :action ViewBreakpoints<CR>
+
+" Debug movements
+nnoremap <leader>do :action StepOver<CR>
+nnoremap <leader>di :action StepInto<CR>
+nnoremap <leader>dx :action StepOut<CR>
+nnoremap <leader>dr :action Resume<CR>
+
+" Go to error (next/previous)
+nnoremap ]q :action GotoNextError<CR>
+nnoremap [q :action GotoPreviousError<CR>
+
+nnoremap ]w :action GotoNextWarning<CR>
+nnoremap [w :action GotoPreviousWarning<CR>
+
+" Show error description
+nnoremap <leader>de :action ShowErrorDescription<CR>
+
+" ------------ Refactoring ------------
+
+" Rename symbol
+nnoremap <leader>r :action RenameElement<CR>
+
+" Extract method
+nnoremap <leader>m :action ExtractMethod<CR>
+vnoremap <leader>m :action ExtractMethod<CR>
+
+" Extract / introduce variable
+nnoremap <leader>v :action IntroduceVariable<CR>
+vnoremap <leader>v :action IntroduceVariable<CR>
+
+" Optimize imports
+nnoremap <leader>oi :action OptimizeImports<CR>
+
+" Code actions & quick fixes
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+vnoremap <leader>ca :action ShowIntentionActions<CR>
+
+nnoremap <leader>cs :action EditorCompleteStatement<CR>
+inoremap <leader>cs <Esc>:action EditorCompleteStatement<CR>
+
+" Reformat code
+nnoremap <leader>= :action ReformatCode<CR>
+vnoremap <leader>= :action ReformatCode<CR>
+
+" Show documentation
+nnoremap K :action QuickJavaDoc<CR>
+
+" Parameter info
+nnoremap <leader>k :action ParameterInfo<CR>
+
+" Hide all windows (zen mode)
+nnoremap <leader>zz :action ToggleZenMode<CR>
+nnoremap <leader>zh :action HideAllWindows<CR>
+
+" File structure popup
+nnoremap <leader>ef :action FileStructurePopup<CR>
+
+" Type hierarchy
+nnoremap <leader>eh :action TypeHierarchy<CR>
+
+" Generate (constructors, getters, setters, etc.)
+nnoremap <leader>G :action Generate<CR>
+
+noremap <leader><leader> :action EditorCompleteStatement<CR>
+
+" ------------ Tools / UI ------------
+
+" Terminal tool window
+nnoremap <leader>tt :action ActivateTerminalToolWindow<CR>
+
+" Show problems / inspection results (closest equivalent)
+nnoremap <leader>x :action InspectionsViewToolWindow<CR>
+
+" Close active editor
+nnoremap <leader>q :action CloseContent<CR>
+
+" Close all other editors
+nnoremap <leader>co :action CloseAllEditorsButActive<CR>

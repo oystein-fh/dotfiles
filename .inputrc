@@ -1,0 +1,5 @@
+"\C-H": backward-kill-word
+
+# Map Ctrl+L to vi-movement-mode (equivalent to Esc)
+"\C-l": vi-movement-mode
+
