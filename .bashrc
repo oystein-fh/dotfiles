@@ -134,8 +134,12 @@ export KUBECONFIG=$HOME/.kube/config:$HOME/.kube/config.lab:$HOME/.kube/config.d
 # Local configuration directory
 export CONF_DIR="$HOME/repo/local-config"
 
+# Homebrew
+export PATH="/opt/homebrew/bin:$PATH"
+
 # Rancher Desktop (uncomment if using on Linux)
-# export PATH="$HOME/.rd/bin:$PATH"
+export PATH="$HOME/.rd/bin:$PATH"
+
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"

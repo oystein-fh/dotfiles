@@ -2,9 +2,26 @@
 
 set -eu
 
+# Collect top-level dotfiles (excluding .git) from $source_dir
+collect_dotfiles() {
+  local source_dir=$1
+  local -a files=()
+  local f
+
+  shopt -s dotglob nullglob
+  for f in "$source_dir"/.*; do
+    [[ -f $f ]] || continue        # Only regular files
+    [[ ${f##*/} == ".git" ]] && continue
+    files+=("${f##*/}")            # Strip directory path
+  done
+  shopt -u dotglob
+
+  printf '%s\n' "${files[@]}"
+}
+
 source_dir="$(pwd)"
-mapfile -t dotfiles < <(find "$source_dir" -maxdepth 1 -type f -name '.*' \
-    '!' -name .git -printf '%f\n')
+mapfile -t dotfiles < <(collect_dotfiles "$source_dir")
+
 backup="$HOME/old_dotfiles.tar"
 
 echo "Source directory: $source_dir"

@@ -23,6 +23,23 @@ alias gp="git push"
 alias gd="git diff"
 alias gcb="git checkout -b"
 
+# Kubectl
+alias k=kubectl
+alias kgp='kubectl get pods'
+alias kgs='kubectl get svc'
+alias kcgc='kubectl config get-contexts'
+alias kcuc='kubectl config use-context'
+
+## Logs
+alias kl='kubectl logs'
+alias kl1h='kubectl logs --since 1h'
+alias kl1m='kubectl logs --since 1m'
+alias kl1s='kubectl logs --since 1s'
+alias klf='kubectl logs -f'
+alias klf1h='kubectl logs --since 1h -f'
+alias klf1m='kubectl logs --since 1m -f'
+alias klf1s='kubectl logs --since 1s -f'
+
 # System
 alias update="sudo apt update && sudo apt upgrade -y"
 alias duh="du -h --max-depth=1"  # Directory sizes in human-readable format
